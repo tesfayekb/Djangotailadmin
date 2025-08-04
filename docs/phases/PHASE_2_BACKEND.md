@@ -12,6 +12,11 @@ This document provides the complete implementation guide for Phase 2: Backend Co
 - `PHASE_2_REVIEW_ENHANCEMENT.md` - Phase 2 comprehensive review
 - `phases/PHASE_1_FOUNDATION.md` - Previous phase implementation
 - `phases/PHASE_3_AUTH.md` - Next phase implementation
+- `examples/phase2/multi_tenancy_setup.md` - Multi-tenancy configuration
+- `examples/phase2/tenant_models.md` - Tenant model definitions
+- `examples/phase2/middleware_routing.md` - Middleware and routing
+- `examples/phase2/admin_config.md` - Admin interface configuration
+- `examples/phase2/validation.md` - Validation scripts and testing
 
 ### **Phase 2: Backend Core Configuration (Week 2)**
 
@@ -51,6 +56,9 @@ DATABASE_ROUTERS = (
 )
 ```
 
+**📋 For detailed multi-tenancy configuration, see:**
+- `examples/phase2/multi_tenancy_setup.md` - Complete multi-tenancy setup
+
 **Create Core Models:**
 ```python
 # backend/tenants/models.py
@@ -78,6 +86,9 @@ class TenantUser(AbstractUser):
     class Meta:
         unique_together = ('username', 'tenant')
 ```
+
+**📋 For detailed tenant model definitions, see:**
+- `examples/phase2/tenant_models.md` - Complete tenant model definitions
 
 #### **2.2 Tenant Middleware and Routing**
 

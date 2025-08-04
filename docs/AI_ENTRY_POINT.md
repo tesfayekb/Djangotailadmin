@@ -46,6 +46,11 @@
    - `examples/phase1/nextjs_config.md` - Next.js configuration
    - `examples/phase1/validation.md` - Validation scripts
 2. `phases/PHASE_2_BACKEND.md` - Backend core setup
+   - `examples/phase2/multi_tenancy_setup.md` - Multi-tenancy configuration
+   - `examples/phase2/tenant_models.md` - Tenant model definitions
+   - `examples/phase2/middleware_routing.md` - Middleware and routing
+   - `examples/phase2/admin_config.md` - Admin interface configuration
+   - `examples/phase2/validation.md` - Validation scripts
 3. `phases/PHASE_3_AUTH.md` - Authentication system
 4. `phases/PHASE_4_RBAC.md` - Role-based access control
 5. `phases/PHASE_5_UI.md` - TailAdmin integration
