@@ -87,3 +87,20 @@ class TenantUserRole(BaseModel):
     
     def __str__(self):
         return f"{self.user.username} - {self.role.name}"
+    
+    def clean(self):
+        """Validate that user and role belong to the same tenant."""
+        from django.core.exceptions import ValidationError
+        
+        if self.user and self.role:
+            if self.user.tenant_id != self.role.tenant_id:
+                raise ValidationError(
+                    f"Cannot assign role '{self.role.name}' (tenant {self.role.tenant_id}) "
+                    f"to user '{self.user.username}' (tenant {self.user.tenant_id}). "
+                    "Users can only be assigned roles from their own tenant."
+                )
+    
+    def save(self, *args, **kwargs):
+        """Validate before saving."""
+        self.clean()
+        super().save(*args, **kwargs)

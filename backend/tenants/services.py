@@ -48,7 +48,12 @@ class PermissionService:
         if obj:
             return user.has_perm(permission_name, obj)
         else:
-            return user.has_perm(permission_name)
+            # Check user's roles for the specific permission
+            user_permissions = self.get_user_permissions(user)
+            for permission in user_permissions:
+                if permission.codename == permission_name:
+                    return True
+            return False
     
     def remove_role_from_user(self, user, role):
         """Remove role from user."""
