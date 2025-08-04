@@ -7,6 +7,9 @@ interface FormProps {
 }
 
 const Form: FC<FormProps> = ({ onSubmit, children, className }) => {
+  // Form component testing log
+  console.log("📝 Form: Form component rendering");
+
   return (
     <form
       onSubmit={(event) => {

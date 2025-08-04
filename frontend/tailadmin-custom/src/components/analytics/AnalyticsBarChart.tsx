@@ -11,6 +11,9 @@ const ReactApexChart = dynamic(() => import("react-apexcharts"), {
 });
 
 export default function AnalyticsBarChart() {
+  // Chart component testing log
+  console.log("📊 AnalyticsBarChart: Chart component rendering");
+
   const options: ApexOptions = {
     colors: ["#465fff"],
     chart: {
