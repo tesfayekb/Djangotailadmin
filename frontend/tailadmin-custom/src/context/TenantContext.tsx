@@ -52,6 +52,9 @@ export const TenantProvider: React.FC<TenantProviderProps> = ({ children }) => {
   const [error, setError] = useState<string | null>(null);
   const { user, isAuthenticated } = useAuth();
 
+  // TenantContext testing log
+  console.log(`🏢 TenantContext: isAuthenticated=${isAuthenticated}, tenant=${tenant?.name || 'null'}, isLoading=${isLoading}`);
+
   useEffect(() => {
     if (isAuthenticated && user) {
       loadTenantData();

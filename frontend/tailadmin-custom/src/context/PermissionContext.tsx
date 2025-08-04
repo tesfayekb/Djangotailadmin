@@ -61,6 +61,9 @@ export const PermissionProvider: React.FC<PermissionProviderProps> = ({ children
   const { user, isAuthenticated } = useAuth();
   const { tenant } = useTenant();
 
+  // PermissionContext testing log
+  console.log(`🔑 PermissionContext: isAuthenticated=${isAuthenticated}, permissions=${permissions.length}, roles=${roles.length}`);
+
   useEffect(() => {
     if (isAuthenticated && user && tenant) {
       loadUserPermissions();

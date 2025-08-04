@@ -420,14 +420,19 @@ const AppSidebar: React.FC = () => {
     index: number,
     menuType: "main" | "support" | "others"
   ) => {
+    // Navigation testing log
+    console.log(`🧭 Navigation: Toggling ${menuType}[${index}]`);
+    
     setOpenSubmenu((prevOpenSubmenu) => {
       if (
         prevOpenSubmenu &&
         prevOpenSubmenu.type === menuType &&
         prevOpenSubmenu.index === index
       ) {
+        console.log(`🧭 Navigation: Closing submenu ${menuType}[${index}]`);
         return null;
       }
+      console.log(`🧭 Navigation: Opening submenu ${menuType}[${index}]`);
       return { type: menuType, index };
     });
   };

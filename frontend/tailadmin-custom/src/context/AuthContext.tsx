@@ -49,6 +49,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
   const isAuthenticated = !!user;
 
+  // AuthContext testing log
+  console.log(`🔐 AuthContext: isAuthenticated=${isAuthenticated}, isLoading=${isLoading}`);
+
   useEffect(() => {
     // Check for existing token on app load
     const token = localStorage.getItem('authToken');
