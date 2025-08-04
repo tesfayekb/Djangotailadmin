@@ -12,7 +12,7 @@ class PermissionInheritanceService:
     def get_inherited_permissions(self, role_name, tenant):
         """Get all permissions including inherited ones."""
         try:
-            role = TenantRole.objects.get(name=role_name, tenant=tenant)
+            role = TenantRole.objects.get(name=role_name, tenant_id=tenant.id)
             permissions = set(role.permissions.all())
             
             # Add inherited permissions
@@ -21,7 +21,7 @@ class PermissionInheritanceService:
                 try:
                     inherited_role = TenantRole.objects.get(
                         name=inherited_role_name, 
-                        tenant=tenant
+                        tenant_id=tenant.id
                     )
                     permissions.update(inherited_role.permissions.all())
                 except TenantRole.DoesNotExist:

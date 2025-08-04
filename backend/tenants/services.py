@@ -91,7 +91,7 @@ class PermissionService:
         for role_data in roles_data:
             role, created = TenantRole.objects.get_or_create(
                 name=role_data['name'],
-                tenant=tenant,
+                tenant_id=tenant.id,
                 defaults=role_data
             )
             created_roles.append(role)
