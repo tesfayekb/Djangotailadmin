@@ -14,6 +14,9 @@ export const metadata: Metadata = {
 };
 
 export default function Crm() {
+  // Page component testing log
+  console.log("👥 CRM: Page component rendering");
+
   return (
     <>
       <PageBreadcrumb pageTitle="CRM" />

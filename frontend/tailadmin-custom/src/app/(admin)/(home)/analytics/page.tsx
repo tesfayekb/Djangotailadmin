@@ -18,6 +18,9 @@ export const metadata: Metadata = {
 };
 
 export default function Analytics() {
+  // Page component testing log
+  console.log("📊 Analytics: Page component rendering");
+
   return (
     <>
       <PageBreadcrumb pageTitle="Analytics" />

@@ -11,6 +11,9 @@ export const metadata: Metadata = {
 };
 
 export default function Error404() {
+  // Error handling testing log
+  console.log("🚨 Error404: Error page component rendering");
+
   return (
     <div className="relative flex flex-col items-center justify-center min-h-screen p-6 overflow-hidden z-1">
       <GridShape />

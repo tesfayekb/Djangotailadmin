@@ -14,6 +14,9 @@ export const metadata: Metadata = {
     "This is Next.js Stocks Dashboard page for TailAdmin - Next.js Tailwind CSS Admin Dashboard Template",
 };
 export default function Stocks() {
+  // Page component testing log
+  console.log("📈 Stocks: Page component rendering");
+
   return (
     <>
       <PageBreadcrumb pageTitle="Stocks" />

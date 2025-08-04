@@ -15,6 +15,13 @@ export default function AdminLayout({
   const { isExpanded, isHovered, isMobileOpen } = useSidebar();
   const pathname = usePathname();
 
+  // Performance monitoring
+  const startTime = performance.now();
+  console.log(`⚡ Performance: Layout render started at ${startTime.toFixed(2)}ms`);
+
+  // Responsive design testing log
+  console.log(`📱 Responsive: isExpanded=${isExpanded}, isHovered=${isHovered}, isMobileOpen=${isMobileOpen}, pathname=${pathname}`);
+
   // Route-specific styles for the main content container
   const getRouteSpecificStyles = () => {
     switch (pathname) {
@@ -37,6 +44,12 @@ export default function AdminLayout({
     : isExpanded || isHovered
     ? "xl:ml-[290px]"
     : "xl:ml-[90px]";
+
+  console.log(`📱 Responsive: mainContentMargin=${mainContentMargin}`);
+
+  // Performance monitoring - layout render complete
+  const endTime = performance.now();
+  console.log(`⚡ Performance: Layout render completed in ${(endTime - startTime).toFixed(2)}ms`);
 
   return (
     <div className="min-h-screen xl:flex">

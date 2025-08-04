@@ -15,6 +15,9 @@ export const metadata: Metadata = {
 };
 
 export default function Ecommerce() {
+  // Page component testing log
+  console.log("📄 Dashboard: Main page component rendering");
+
   return (
     <>
       <PageBreadcrumb pageTitle="Dashboard" />

@@ -15,6 +15,9 @@ export const metadata: Metadata = {
 };
 
 export default function Marketing() {
+  // Page component testing log
+  console.log("📈 Marketing: Page component rendering");
+
   return (
     <>
       <PageBreadcrumb pageTitle="Marketing" />
