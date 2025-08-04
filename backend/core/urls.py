@@ -16,8 +16,14 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 
-# Public URLs (shared tenant)
+# Public URLs (shared tenant) - these are accessible without tenant context
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/', include('tenants.urls')),  # API endpoints
+    path('api/public/', include('tenants.urls')),  # Public API endpoints
 ]
+
+# Tenant-specific URLs (will be included by django-tenants)
+def tenant_urls():
+    return [
+        path('api/', include('tenants.tenant_urls')),  # Tenant-specific API endpoints
+    ]

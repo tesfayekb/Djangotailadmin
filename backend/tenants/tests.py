@@ -93,13 +93,13 @@ class TenantAPITests(TestCase):
     
     def test_health_check(self):
         """Test health check endpoint."""
-        response = self.client.get('/api/health/', HTTP_HOST='api-test.localhost')
+        response = self.client.get('/api/public/health/', HTTP_HOST='api-test.localhost')
         self.assertEqual(response.status_code, 200)
         self.assertIn('status', response.json())
     
     def test_tenant_list(self):
         """Test tenant list endpoint."""
-        response = self.client.get('/api/tenants/', HTTP_HOST='api-test.localhost')
+        response = self.client.get('/api/public/tenants/', HTTP_HOST='api-test.localhost')
         self.assertEqual(response.status_code, 200)
         data = response.json()
         self.assertIn('tenants', data)
@@ -107,13 +107,13 @@ class TenantAPITests(TestCase):
     
     def test_tenant_detail(self):
         """Test tenant detail endpoint."""
-        response = self.client.get(f'/api/tenants/{self.tenant.id}/', HTTP_HOST='api-test.localhost')
+        response = self.client.get(f'/api/public/tenants/{self.tenant.id}/', HTTP_HOST='api-test.localhost')
         self.assertEqual(response.status_code, 200)
         data = response.json()
         self.assertEqual(data['name'], 'Test Tenant')
     
     def test_tenant_not_found(self):
         """Test tenant detail with non-existent tenant."""
-        response = self.client.get('/api/tenants/999/', HTTP_HOST='api-test.localhost')
+        response = self.client.get('/api/public/tenants/999/', HTTP_HOST='api-test.localhost')
         self.assertEqual(response.status_code, 404)
         self.assertEqual(response.json()['error'], 'Tenant not found')

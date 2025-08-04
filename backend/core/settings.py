@@ -124,6 +124,14 @@ SHARED_APPS = [
 # Tenant URL configuration
 TENANT_URLS = 'tenants.tenant_urls'
 
+# Public URL patterns (accessible without tenant context)
+PUBLIC_URLS = [
+    'admin/',
+    'api/public/',
+]
+
+
+
 
 
 
