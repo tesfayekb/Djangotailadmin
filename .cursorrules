@@ -82,6 +82,25 @@ The project has 89 documentation files organized as:
 - **ENSURE** multi-tenant UI customization
 - **MAINTAIN** responsive design and accessibility
 
+### 6.1. TAILADMIN COMPONENT USAGE (CRITICAL)
+- **PRIORITIZE** existing TailAdmin components, pages, and layouts
+- **NEVER DELETE** existing TailAdmin pages, components, or files
+- **AVOID** creating new files when TailAdmin provides equivalent functionality
+- **USE** TailAdmin's built-in components: buttons, forms, tables, modals, alerts, etc.
+- **EXTEND** existing TailAdmin components rather than creating new ones
+- **CUSTOMIZE** TailAdmin components through props and styling, not replacement
+- **MAINTAIN** TailAdmin's design system and component library
+- **REFERENCE** TailAdmin documentation for available components before creating custom ones
+
+### 6.2. FRONTEND FILE CREATION RULES
+- **PREFER** modifying existing TailAdmin files over creating new ones
+- **ONLY** create new files when TailAdmin doesn't provide equivalent functionality
+- **KEEP** files under 300 lines for AI context compliance
+- **BREAK** large files into smaller, focused files with single responsibilities
+- **USE** descriptive file names that indicate their specific purpose
+- **ORGANIZE** related functionality into separate files rather than large monoliths
+- **MAINTAIN** clear separation of concerns in file structure
+
 ### 7. RBAC IMPLEMENTATION
 - **IMPLEMENT** role-based access control in all components
 - **USE** permission-aware rendering for UI elements
@@ -109,16 +128,36 @@ The project has 89 documentation files organized as:
 - **WRITE** clear docstrings and comments
 - **MAINTAIN** consistent naming conventions
 
+### 11. FILE SIZE AND ORGANIZATION (CRITICAL)
+- **KEEP** all files under 300 lines for optimal AI context compliance
+- **BREAK** files exceeding 300 lines into smaller, focused files
+- **ASSIGN** single responsibility to each file
+- **USE** descriptive file names that clearly indicate purpose
+- **ORGANIZE** related functionality into separate files
+- **AVOID** monolithic files with multiple responsibilities
+- **MAINTAIN** clear separation of concerns
+- **PREFER** many small, focused files over few large files
+
 ## IMPLEMENTATION GUIDELINES
+
+### FRONTEND DEVELOPMENT PRIORITIES
+1. **TAILADMIN FIRST**: Always check if TailAdmin provides the needed component/page
+2. **MODIFY OVER CREATE**: Modify existing TailAdmin files rather than creating new ones
+3. **COMPONENT REUSE**: Use TailAdmin's built-in components (buttons, forms, tables, etc.)
+4. **STYLING OVER REPLACEMENT**: Customize through CSS/styling rather than replacing components
+5. **FILE SIZE CONTROL**: Keep files under 300 lines, split if larger
+6. **SINGLE RESPONSIBILITY**: Each file should have one clear purpose
 
 ### FOR NEW FEATURES
 1. Check `docs/AI_ENTRY_POINT.md` for entry point
 2. Review relevant phase document for implementation details
 3. Reference `docs/CODING_STANDARDS_PATTERNS.md` for model definitions
 4. Follow `docs/ENVIRONMENT_CONFIGURATION_GUIDE.md` for setup
-5. Implement with proper RBAC and multi-tenant considerations
-6. Write comprehensive tests
-7. Update documentation if needed
+5. **FRONTEND**: Prioritize existing TailAdmin components over creating new ones
+6. **FILE SIZE**: Keep files under 300 lines, break into smaller files if needed
+7. Implement with proper RBAC and multi-tenant considerations
+8. Write comprehensive tests
+9. Update documentation if needed
 
 ### FOR BUG FIXES
 1. Check `docs/TROUBLESHOOTING_GUIDE.md` for common issues
@@ -180,4 +219,7 @@ The project has 89 documentation files organized as:
 - **NEVER** assume features are implemented - check documentation first
 - **ALWAYS** follow the 10-phase implementation order
 - **MAINTAIN** consistency with the 89 documentation files
-- **ENSURE** all changes respect multi-tenant and RBAC requirements 
+- **ENSURE** all changes respect multi-tenant and RBAC requirements
+- **FRONTEND**: Use existing TailAdmin components, don't delete existing files
+- **FILE SIZE**: Keep all files under 300 lines for AI context compliance
+- **ORGANIZATION**: Break large files into smaller, focused files with single responsibilities 
