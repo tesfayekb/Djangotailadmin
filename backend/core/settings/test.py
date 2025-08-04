@@ -10,6 +10,12 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': ':memory:',
+        'TEST': {
+            'NAME': ':memory:',
+        },
+        'OPTIONS': {
+            'timeout': 20,
+        },
     }
 }
 
@@ -43,7 +49,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    # Remove tenant middleware for testing
+    # Remove tenant middleware for testing - it doesn't exist
     # 'tenants.middleware.TenantMiddleware',
 ]
 
@@ -78,8 +84,9 @@ REST_FRAMEWORK = {
 TENANT_MODEL = 'tenants.Client'
 TENANT_DOMAIN_MODEL = 'tenants.Domain'
 
-# Disable tenant isolation for testing
+# Disable django-tenants for testing
 TENANT_CREATION_FAKES_MIGRATIONS = True
+TENANT_LIMIT_SET_CALLS = True
 
 # Test-specific security settings
 SECRET_KEY = 'test-secret-key-for-testing-only'
@@ -194,4 +201,29 @@ TEST_RUNNER = 'django.test.runner.DiscoverRunner'
 # Test-specific coverage settings
 COVERAGE_RUN = True
 COVERAGE_REPORT_HTML_OUT_DIR = BASE_DIR / 'htmlcov'
-COVERAGE_REPORT_TERMINAL_OUTPUT = True 
+COVERAGE_REPORT_TERMINAL_OUTPUT = True
+
+# django-tenants test configuration - disable tenant functionality for testing
+TENANT_CREATION_FAKES_MIGRATIONS = True
+TENANT_LIMIT_SET_CALLS = True
+
+# Disable tenant isolation for testing
+TENANT_CREATION_FAKES_MIGRATIONS = True
+
+# Add test-specific database configuration for django-tenants
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': ':memory:',
+        'TEST': {
+            'NAME': ':memory:',
+        },
+        'OPTIONS': {
+            'timeout': 20,
+        },
+    }
+}
+
+# Disable django-tenants middleware and functionality for testing
+TENANT_CREATION_FAKES_MIGRATIONS = True
+TENANT_LIMIT_SET_CALLS = True 
