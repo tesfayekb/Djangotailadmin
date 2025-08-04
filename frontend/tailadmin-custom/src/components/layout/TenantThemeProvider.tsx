@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect } from 'react';
+import Image from 'next/image';
 import { useTenantTheme } from '@/hooks/useTenantTheme';
 
 interface TenantThemeProviderProps {
@@ -8,7 +9,7 @@ interface TenantThemeProviderProps {
 }
 
 export const TenantThemeProvider: React.FC<TenantThemeProviderProps> = ({ children }) => {
-  const { applyCustomColors, getTenantLogo, getTenantFavicon, getTenantName, tenant } = useTenantTheme();
+  const { applyCustomColors, getTenantFavicon, getTenantName, tenant } = useTenantTheme();
 
   useEffect(() => {
     // Apply custom colors when tenant changes
@@ -65,9 +66,11 @@ export const TenantBranding: React.FC<TenantBrandingProps> = ({
   return (
     <div className={`flex items-center gap-2 ${className}`}>
       {showLogo && (
-        <img
+        <Image
           src={getTenantLogo()}
           alt={`${getTenantName()} logo`}
+          width={size === 'sm' ? 24 : size === 'md' ? 32 : 48}
+          height={size === 'sm' ? 24 : size === 'md' ? 32 : 48}
           className={`${sizeClasses[size]} w-auto`}
         />
       )}
