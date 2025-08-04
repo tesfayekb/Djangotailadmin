@@ -13,6 +13,12 @@ class Client(TenantMixin):
     
     def __str__(self):
         return self.name
+    
+    def save(self, *args, **kwargs):
+        if not self.schema_name:
+            # Generate a valid schema name from the tenant name
+            self.schema_name = self.name.lower().replace(' ', '_').replace('-', '_')
+        super().save(*args, **kwargs)
 
 class Domain(DomainMixin):
     pass

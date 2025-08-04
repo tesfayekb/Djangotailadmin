@@ -95,6 +95,35 @@ DATABASE_ROUTERS = (
     'django_tenants.routers.TenantSyncRouter',
 )
 
+# django-tenants configuration
+TENANT_MODEL = "tenants.Client"
+TENANT_DOMAIN_MODEL = "tenants.Domain"
+
+# Apps that should be installed for each tenant
+TENANT_APPS = [
+    'django.contrib.contenttypes',
+    'django.contrib.auth',
+    'tenants',
+]
+
+# Apps that should be installed in the shared/public schema
+SHARED_APPS = [
+    'django_tenants',
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'rest_framework',
+    'corsheaders',
+    'tenants',
+    'superadmin',
+]
+
+# Tenant URL configuration
+TENANT_URLS = 'tenants.tenant_urls'
+
 
 
 
