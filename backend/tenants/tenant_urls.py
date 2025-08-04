@@ -16,6 +16,9 @@ from .auth_views import (
 router = DefaultRouter()
 router.register(r'users', views.UserViewSet, basename='user')
 router.register(r'tenants', views.TenantViewSet, basename='tenant')
+router.register(r'roles', views.TenantRoleViewSet, basename='role')
+router.register(r'user-roles', views.TenantUserRoleViewSet, basename='user-role')
+router.register(r'permissions', views.PermissionViewSet, basename='permission')
 
 urlpatterns = [
     # Health check

@@ -1,6 +1,7 @@
 from django.db import models
 from django_tenants.models import TenantMixin, DomainMixin
-from django.contrib.auth.models import AbstractUser
+from django.contrib.auth.models import AbstractUser, Permission
+from django.contrib.contenttypes.models import ContentType
 from core.models import BaseModel
 
 class Client(TenantMixin):
@@ -43,22 +44,35 @@ class TenantUser(AbstractUser, BaseModel):
 class TenantRole(BaseModel):
     name = models.CharField(max_length=100)
     description = models.TextField(blank=True)
-    tenant = models.ForeignKey(Client, on_delete=models.CASCADE, related_name='roles')
-    permissions = models.ManyToManyField('TenantPermission', blank=True)
+    tenant_id = models.IntegerField(default=1)  # Store tenant ID instead of ForeignKey
+    permissions = models.ManyToManyField(Permission, blank=True)
+    is_system_role = models.BooleanField(default=False)
     
     class Meta:
-        unique_together = ('name', 'tenant')
+        unique_together = ('name', 'tenant_id')
+        ordering = ['name']
     
     def __str__(self):
-        return f"{self.name} ({self.tenant.name})"
+        return f"{self.name} (Tenant ID: {self.tenant_id})"
+    
+    @property
+    def tenant(self):
+        """Get the tenant object from the public schema."""
+        from django_tenants.utils import schema_context
+        with schema_context('public'):
+            from tenants.models import Client
+            try:
+                return Client.objects.get(id=self.tenant_id)
+            except Client.DoesNotExist:
+                return None
 
-class TenantPermission(BaseModel):
-    name = models.CharField(max_length=100)
-    codename = models.CharField(max_length=100)
-    tenant = models.ForeignKey(Client, on_delete=models.CASCADE, related_name='permissions')
+class TenantUserRole(BaseModel):
+    user = models.ForeignKey(TenantUser, on_delete=models.CASCADE)
+    role = models.ForeignKey(TenantRole, on_delete=models.CASCADE)
+    assigned_by = models.ForeignKey(TenantUser, on_delete=models.SET_NULL, null=True, related_name='role_assignments')
     
     class Meta:
-        unique_together = ('codename', 'tenant')
+        unique_together = ('user', 'role')
     
     def __str__(self):
-        return f"{self.name} ({self.tenant.name})"
+        return f"{self.user.username} - {self.role.name}"

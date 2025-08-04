@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django_tenants.admin import TenantAdminMixin
-from .models import Client, Domain, TenantUser, TenantRole, TenantPermission
+from .models import Client, Domain, TenantUser, TenantRole, TenantUserRole
 
 @admin.register(Client)
 class ClientAdmin(TenantAdminMixin, admin.ModelAdmin):
@@ -26,15 +26,15 @@ class TenantUserAdmin(admin.ModelAdmin):
 
 @admin.register(TenantRole)
 class TenantRoleAdmin(admin.ModelAdmin):
-    list_display = ('name', 'tenant', 'description')
-    list_filter = ('tenant',)
-    search_fields = ('name', 'tenant__name', 'description')
-    autocomplete_fields = ['tenant', 'permissions']
+    list_display = ('name', 'tenant_id', 'description', 'is_system_role')
+    list_filter = ('is_system_role',)
+    search_fields = ('name', 'description')
     filter_horizontal = ['permissions']
 
-@admin.register(TenantPermission)
-class TenantPermissionAdmin(admin.ModelAdmin):
-    list_display = ('name', 'codename', 'tenant')
-    list_filter = ('tenant',)
-    search_fields = ('name', 'codename', 'tenant__name')
-    autocomplete_fields = ['tenant']
+@admin.register(TenantUserRole)
+class TenantUserRoleAdmin(admin.ModelAdmin):
+    list_display = ('user', 'role', 'assigned_by', 'created_at')
+    list_filter = ('role',)
+    search_fields = ('user__username', 'role__name', 'assigned_by__username')
+    autocomplete_fields = ['user', 'role', 'assigned_by']
+    readonly_fields = ('created_at',)
