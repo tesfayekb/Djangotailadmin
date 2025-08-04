@@ -21,7 +21,7 @@ class RBACTests(TestCase):
         self.user = TenantUser.objects.create(
             username='testuser',
             email='test@example.com',
-            tenant=self.tenant
+            tenant_id=self.tenant.id
         )
         
         # Create role
@@ -144,7 +144,7 @@ class PermissionInheritanceTests(TestCase):
         self.user = TenantUser.objects.create(
             username='testuser',
             email='test@example.com',
-            tenant=self.tenant
+            tenant_id=self.tenant.id
         )
     
     def test_permission_inheritance(self):
@@ -214,12 +214,12 @@ class TenantIsolationTests(TestCase):
         self.user1 = TenantUser.objects.create(
             username='user1',
             email='user1@example.com',
-            tenant=self.tenant1
+            tenant_id=self.tenant1.id
         )
         self.user2 = TenantUser.objects.create(
             username='user2',
             email='user2@example.com',
-            tenant=self.tenant2
+            tenant_id=self.tenant2.id
         )
         
         # Create roles for each tenant
@@ -267,7 +267,7 @@ class PermissionServiceTests(TestCase):
         self.user = TenantUser.objects.create(
             username='testuser',
             email='test@example.com',
-            tenant=self.tenant
+            tenant_id=self.tenant.id
         )
         self.role = TenantRole.objects.create(
             name='Test Role',

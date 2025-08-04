@@ -25,21 +25,32 @@ class Domain(DomainMixin):
     pass
 
 class TenantUser(AbstractUser, BaseModel):
-    tenant = models.ForeignKey(Client, on_delete=models.CASCADE, related_name='users', null=True, blank=True)
+    tenant_id = models.IntegerField(null=True, blank=True)  # Store tenant ID instead of ForeignKey
     is_tenant_admin = models.BooleanField(default=False)
     
     class Meta:
-        unique_together = ('username', 'tenant')
+        unique_together = ('username', 'tenant_id')
     
     def save(self, *args, **kwargs):
-        if not self.pk and hasattr(self, 'tenant') and self.tenant:
-            self.username = f"{self.username}@{self.tenant.id}"
+        if not self.pk and hasattr(self, 'tenant_id') and self.tenant_id:
+            self.username = f"{self.username}@{self.tenant_id}"
         super().save(*args, **kwargs)
     
     def __str__(self):
-        if self.tenant:
-            return f"{self.username}@{self.tenant.name}"
+        if self.tenant_id:
+            return f"{self.username}@{self.tenant_id}"
         return self.username
+    
+    @property
+    def tenant(self):
+        """Get the tenant object from the public schema."""
+        from django_tenants.utils import schema_context
+        with schema_context('public'):
+            from tenants.models import Client
+            try:
+                return Client.objects.get(id=self.tenant_id)
+            except Client.DoesNotExist:
+                return None
 
 class TenantRole(BaseModel):
     name = models.CharField(max_length=100)

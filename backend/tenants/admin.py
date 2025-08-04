@@ -18,10 +18,9 @@ class DomainAdmin(admin.ModelAdmin):
 
 @admin.register(TenantUser)
 class TenantUserAdmin(admin.ModelAdmin):
-    list_display = ('username', 'email', 'tenant', 'is_tenant_admin', 'is_active')
-    list_filter = ('is_tenant_admin', 'is_active', 'tenant')
-    search_fields = ('username', 'email', 'tenant__name')
-    autocomplete_fields = ['tenant']
+    list_display = ('username', 'email', 'tenant_id', 'is_tenant_admin', 'is_active')
+    list_filter = ('is_tenant_admin', 'is_active')
+    search_fields = ('username', 'email')
     readonly_fields = ('date_joined', 'last_login')
 
 @admin.register(TenantRole)
