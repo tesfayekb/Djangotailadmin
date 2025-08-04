@@ -1,54 +1,24 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { PermissionAwareComponent, PermissionAwareButton, PermissionAwareCard } from '../ui/PermissionAwareComponent';
-import { PermissionProvider } from '@/context/PermissionContext';
-import { AuthProvider } from '@/context/AuthContext';
-import { TenantProvider } from '@/context/TenantContext';
+
+// Mock the contexts
+jest.mock('@/context/PermissionContext', () => ({
+  usePermissions: jest.fn()
+}));
+
+jest.mock('@/context/AuthContext', () => ({
+  useAuth: jest.fn()
+}));
+
+jest.mock('@/context/TenantContext', () => ({
+  useTenant: jest.fn()
+}));
+
+import { usePermissions } from '@/context/PermissionContext';
 
 // Mock the permission context
-const mockPermissionContext = {
-  hasPermission: jest.fn(),
-  hasRole: jest.fn(),
-  hasAnyPermission: jest.fn(),
-  hasAllPermissions: jest.fn(),
-  permissions: [],
-  roles: [],
-  userRoles: [],
-  isLoading: false,
-  error: null,
-  refreshPermissions: jest.fn()
-};
-
-// Mock the auth context
-const mockAuthContext = {
-  user: { id: '1', email: 'test@example.com', firstName: 'Test', lastName: 'User', isActive: true, tenantId: '1' },
-  isAuthenticated: true,
-  isLoading: false,
-  login: jest.fn(),
-  logout: jest.fn(),
-  register: jest.fn(),
-  refreshToken: jest.fn()
-};
-
-// Mock the tenant context
-const mockTenantContext = {
-  tenant: { id: '1', name: 'Test Tenant', domain: 'test.com', schemaName: 'test', isActive: true },
-  isLoading: false,
-  error: null,
-  switchTenant: jest.fn(),
-  updateTenantSettings: jest.fn()
-};
-
-// Test wrapper component
-const TestWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <AuthProvider>
-    <TenantProvider>
-      <PermissionProvider>
-        {children}
-      </PermissionProvider>
-    </TenantProvider>
-  </AuthProvider>
-);
+const mockUsePermissions = usePermissions as jest.MockedFunction<typeof usePermissions>;
 
 describe('PermissionAwareComponent', () => {
   beforeEach(() => {
@@ -56,58 +26,73 @@ describe('PermissionAwareComponent', () => {
   });
 
   test('renders children when user has permission', () => {
-    // Mock hasPermission to return true
-    jest.spyOn(require('@/context/PermissionContext'), 'usePermissions').mockReturnValue({
-      ...mockPermissionContext,
-      hasPermission: jest.fn().mockReturnValue(true)
+    mockUsePermissions.mockReturnValue({
+      hasPermission: jest.fn().mockReturnValue(true),
+      hasRole: jest.fn(),
+      hasAnyPermission: jest.fn(),
+      hasAllPermissions: jest.fn(),
+      permissions: [],
+      roles: [],
+      userRoles: [],
+      isLoading: false,
+      error: null,
+      refreshPermissions: jest.fn()
     });
 
     render(
-      <TestWrapper>
-        <PermissionAwareComponent permission="user.view">
-          <div data-testid="test-content">Test Content</div>
-        </PermissionAwareComponent>
-      </TestWrapper>
+      <PermissionAwareComponent permission="user.view">
+        <div data-testid="test-content">Test Content</div>
+      </PermissionAwareComponent>
     );
     
     expect(screen.getByTestId('test-content')).toBeInTheDocument();
   });
 
   test('does not render when user lacks permission', () => {
-    // Mock hasPermission to return false
-    jest.spyOn(require('@/context/PermissionContext'), 'usePermissions').mockReturnValue({
-      ...mockPermissionContext,
-      hasPermission: jest.fn().mockReturnValue(false)
+    mockUsePermissions.mockReturnValue({
+      hasPermission: jest.fn().mockReturnValue(false),
+      hasRole: jest.fn(),
+      hasAnyPermission: jest.fn(),
+      hasAllPermissions: jest.fn(),
+      permissions: [],
+      roles: [],
+      userRoles: [],
+      isLoading: false,
+      error: null,
+      refreshPermissions: jest.fn()
     });
 
     render(
-      <TestWrapper>
-        <PermissionAwareComponent permission="admin.access">
-          <div data-testid="test-content">Test Content</div>
-        </PermissionAwareComponent>
-      </TestWrapper>
+      <PermissionAwareComponent permission="admin.access">
+        <div data-testid="test-content">Test Content</div>
+      </PermissionAwareComponent>
     );
     
     expect(screen.queryByTestId('test-content')).not.toBeInTheDocument();
   });
 
   test('renders fallback when user lacks permission and showFallback is true', () => {
-    // Mock hasPermission to return false
-    jest.spyOn(require('@/context/PermissionContext'), 'usePermissions').mockReturnValue({
-      ...mockPermissionContext,
-      hasPermission: jest.fn().mockReturnValue(false)
+    mockUsePermissions.mockReturnValue({
+      hasPermission: jest.fn().mockReturnValue(false),
+      hasRole: jest.fn(),
+      hasAnyPermission: jest.fn(),
+      hasAllPermissions: jest.fn(),
+      permissions: [],
+      roles: [],
+      userRoles: [],
+      isLoading: false,
+      error: null,
+      refreshPermissions: jest.fn()
     });
 
     render(
-      <TestWrapper>
-        <PermissionAwareComponent 
-          permission="admin.access" 
-          fallback={<div data-testid="fallback">Access Denied</div>}
-          showFallback={true}
-        >
-          <div data-testid="test-content">Test Content</div>
-        </PermissionAwareComponent>
-      </TestWrapper>
+      <PermissionAwareComponent 
+        permission="admin.access" 
+        fallback={<div data-testid="fallback">Access Denied</div>}
+        showFallback={true}
+      >
+        <div data-testid="test-content">Test Content</div>
+      </PermissionAwareComponent>
     );
     
     expect(screen.getByTestId('fallback')).toBeInTheDocument();
@@ -121,54 +106,69 @@ describe('PermissionAwareButton', () => {
   });
 
   test('renders button when user has permission', () => {
-    // Mock hasPermission to return true
-    jest.spyOn(require('@/context/PermissionContext'), 'usePermissions').mockReturnValue({
-      ...mockPermissionContext,
-      hasPermission: jest.fn().mockReturnValue(true)
+    mockUsePermissions.mockReturnValue({
+      hasPermission: jest.fn().mockReturnValue(true),
+      hasRole: jest.fn(),
+      hasAnyPermission: jest.fn(),
+      hasAllPermissions: jest.fn(),
+      permissions: [],
+      roles: [],
+      userRoles: [],
+      isLoading: false,
+      error: null,
+      refreshPermissions: jest.fn()
     });
 
     render(
-      <TestWrapper>
-        <PermissionAwareButton permission="user.create">
-          Create User
-        </PermissionAwareButton>
-      </TestWrapper>
+      <PermissionAwareButton permission="user.create">
+        Create User
+      </PermissionAwareButton>
     );
     
     expect(screen.getByText('Create User')).toBeInTheDocument();
   });
 
   test('does not render button when user lacks permission', () => {
-    // Mock hasPermission to return false
-    jest.spyOn(require('@/context/PermissionContext'), 'usePermissions').mockReturnValue({
-      ...mockPermissionContext,
-      hasPermission: jest.fn().mockReturnValue(false)
+    mockUsePermissions.mockReturnValue({
+      hasPermission: jest.fn().mockReturnValue(false),
+      hasRole: jest.fn(),
+      hasAnyPermission: jest.fn(),
+      hasAllPermissions: jest.fn(),
+      permissions: [],
+      roles: [],
+      userRoles: [],
+      isLoading: false,
+      error: null,
+      refreshPermissions: jest.fn()
     });
 
     render(
-      <TestWrapper>
-        <PermissionAwareButton permission="admin.access">
-          Admin Action
-        </PermissionAwareButton>
-      </TestWrapper>
+      <PermissionAwareButton permission="admin.access">
+        Admin Action
+      </PermissionAwareButton>
     );
     
     expect(screen.queryByText('Admin Action')).not.toBeInTheDocument();
   });
 
   test('applies correct variant classes', () => {
-    // Mock hasPermission to return true
-    jest.spyOn(require('@/context/PermissionContext'), 'usePermissions').mockReturnValue({
-      ...mockPermissionContext,
-      hasPermission: jest.fn().mockReturnValue(true)
+    mockUsePermissions.mockReturnValue({
+      hasPermission: jest.fn().mockReturnValue(true),
+      hasRole: jest.fn(),
+      hasAnyPermission: jest.fn(),
+      hasAllPermissions: jest.fn(),
+      permissions: [],
+      roles: [],
+      userRoles: [],
+      isLoading: false,
+      error: null,
+      refreshPermissions: jest.fn()
     });
 
     render(
-      <TestWrapper>
-        <PermissionAwareButton permission="user.create" variant="danger">
-          Delete User
-        </PermissionAwareButton>
-      </TestWrapper>
+      <PermissionAwareButton permission="user.create" variant="danger">
+        Delete User
+      </PermissionAwareButton>
     );
     
     const button = screen.getByText('Delete User');
@@ -182,18 +182,23 @@ describe('PermissionAwareCard', () => {
   });
 
   test('renders card when user has permission', () => {
-    // Mock hasPermission to return true
-    jest.spyOn(require('@/context/PermissionContext'), 'usePermissions').mockReturnValue({
-      ...mockPermissionContext,
-      hasPermission: jest.fn().mockReturnValue(true)
+    mockUsePermissions.mockReturnValue({
+      hasPermission: jest.fn().mockReturnValue(true),
+      hasRole: jest.fn(),
+      hasAnyPermission: jest.fn(),
+      hasAllPermissions: jest.fn(),
+      permissions: [],
+      roles: [],
+      userRoles: [],
+      isLoading: false,
+      error: null,
+      refreshPermissions: jest.fn()
     });
 
     render(
-      <TestWrapper>
-        <PermissionAwareCard permission="user.view" title="User Management">
-          <div data-testid="card-content">Card content</div>
-        </PermissionAwareCard>
-      </TestWrapper>
+      <PermissionAwareCard permission="user.view" title="User Management">
+        <div data-testid="card-content">Card content</div>
+      </PermissionAwareCard>
     );
     
     expect(screen.getByText('User Management')).toBeInTheDocument();
@@ -201,18 +206,23 @@ describe('PermissionAwareCard', () => {
   });
 
   test('does not render card when user lacks permission', () => {
-    // Mock hasPermission to return false
-    jest.spyOn(require('@/context/PermissionContext'), 'usePermissions').mockReturnValue({
-      ...mockPermissionContext,
-      hasPermission: jest.fn().mockReturnValue(false)
+    mockUsePermissions.mockReturnValue({
+      hasPermission: jest.fn().mockReturnValue(false),
+      hasRole: jest.fn(),
+      hasAnyPermission: jest.fn(),
+      hasAllPermissions: jest.fn(),
+      permissions: [],
+      roles: [],
+      userRoles: [],
+      isLoading: false,
+      error: null,
+      refreshPermissions: jest.fn()
     });
 
     render(
-      <TestWrapper>
-        <PermissionAwareCard permission="admin.access" title="Admin Panel">
-          <div data-testid="card-content">Admin content</div>
-        </PermissionAwareCard>
-      </TestWrapper>
+      <PermissionAwareCard permission="admin.access" title="Admin Panel">
+        <div data-testid="card-content">Admin content</div>
+      </PermissionAwareCard>
     );
     
     expect(screen.queryByText('Admin Panel')).not.toBeInTheDocument();
@@ -220,22 +230,27 @@ describe('PermissionAwareCard', () => {
   });
 
   test('renders card with subtitle', () => {
-    // Mock hasPermission to return true
-    jest.spyOn(require('@/context/PermissionContext'), 'usePermissions').mockReturnValue({
-      ...mockPermissionContext,
-      hasPermission: jest.fn().mockReturnValue(true)
+    mockUsePermissions.mockReturnValue({
+      hasPermission: jest.fn().mockReturnValue(true),
+      hasRole: jest.fn(),
+      hasAnyPermission: jest.fn(),
+      hasAllPermissions: jest.fn(),
+      permissions: [],
+      roles: [],
+      userRoles: [],
+      isLoading: false,
+      error: null,
+      refreshPermissions: jest.fn()
     });
 
     render(
-      <TestWrapper>
-        <PermissionAwareCard 
-          permission="user.view" 
-          title="User Management"
-          subtitle="Manage user accounts and permissions"
-        >
-          <div data-testid="card-content">Card content</div>
-        </PermissionAwareCard>
-      </TestWrapper>
+      <PermissionAwareCard 
+        permission="user.view" 
+        title="User Management"
+        subtitle="Manage user accounts and permissions"
+      >
+        <div data-testid="card-content">Card content</div>
+      </PermissionAwareCard>
     );
     
     expect(screen.getByText('User Management')).toBeInTheDocument();
