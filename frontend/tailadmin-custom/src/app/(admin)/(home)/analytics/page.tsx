@@ -7,6 +7,7 @@ import SessionChart from "@/components/analytics/SessionChart";
 import TopChannel from "@/components/analytics/TopChannel";
 import TopPages from "@/components/analytics/TopPages";
 import DemographicCard from "@/components/ecommerce/DemographicCard";
+import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import { Metadata } from "next";
 import React from "react";
 
@@ -18,10 +19,12 @@ export const metadata: Metadata = {
 
 export default function Analytics() {
   return (
-    <div className="grid grid-cols-12 gap-4 md:gap-6">
-      <div className="col-span-12">
-        <AnalyticsMetrics />
-      </div>
+    <>
+      <PageBreadcrumb pageTitle="Analytics" />
+      <div className="grid grid-cols-12 gap-4 md:gap-6">
+        <div className="col-span-12">
+          <AnalyticsMetrics />
+        </div>
       <div className="col-span-12">
         <AnalyticsBarChart />
       </div>
@@ -50,5 +53,6 @@ export default function Analytics() {
         <RecentOrderAnalytics />
       </div>
     </div>
+    </>
   );
 }

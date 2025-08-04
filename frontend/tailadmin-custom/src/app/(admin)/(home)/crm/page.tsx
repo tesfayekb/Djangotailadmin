@@ -4,6 +4,7 @@ import CrmStatisticsChart from "@/components/crm/CrmStatisticsChart";
 import EstimatedRevenue from "@/components/crm/EstimatedRevenue";
 import SalePieChart from "@/components/crm/SalePieChart";
 import UpcomingSchedule from "@/components/crm/UpcomingSchedule";
+import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -14,10 +15,12 @@ export const metadata: Metadata = {
 
 export default function Crm() {
   return (
-    <div className="grid grid-cols-12 gap-4 md:gap-6">
-      <div className="col-span-12">
-        <CrmMetrics />
-      </div>
+    <>
+      <PageBreadcrumb pageTitle="CRM" />
+      <div className="grid grid-cols-12 gap-4 md:gap-6">
+        <div className="col-span-12">
+          <CrmMetrics />
+        </div>
 
       <div className="col-span-12 xl:col-span-8">
         <CrmStatisticsChart />
@@ -39,5 +42,6 @@ export default function Crm() {
         <CrmRecentOrderTable />
       </div>
     </div>
+    </>
   );
 }
