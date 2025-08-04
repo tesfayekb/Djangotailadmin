@@ -221,6 +221,16 @@ const AppSidebar: React.FC = () => {
   const { isExpanded, isMobileOpen, isHovered, setIsHovered } = useSidebar();
   const pathname = usePathname();
 
+  // Move state declarations to the top
+  const [openSubmenu, setOpenSubmenu] = useState<{
+    type: "main" | "support" | "others";
+    index: number;
+  } | null>(null);
+  const [subMenuHeight, setSubMenuHeight] = useState<Record<string, number>>(
+    {}
+  );
+  const subMenuRefs = useRef<Record<string, HTMLDivElement | null>>({});
+
   const renderMenuItems = (
     navItems: NavItem[],
     menuType: "main" | "support" | "others"
@@ -304,13 +314,11 @@ const AppSidebar: React.FC = () => {
               ref={(el) => {
                 subMenuRefs.current[`${menuType}-${index}`] = el;
               }}
-              className="overflow-hidden transition-all duration-300"
-              style={{
-                height:
-                  openSubmenu?.type === menuType && openSubmenu?.index === index
-                    ? `${subMenuHeight[`${menuType}-${index}`]}px`
-                    : "0px",
-              }}
+              className={`transition-all duration-300 ${
+                openSubmenu?.type === menuType && openSubmenu?.index === index
+                  ? "block"
+                  : "hidden"
+              }`}
             >
               <ul className="mt-2 space-y-1 ml-9">
                 {nav.subItems.map((subItem) => (
@@ -359,15 +367,6 @@ const AppSidebar: React.FC = () => {
     </ul>
   );
 
-  const [openSubmenu, setOpenSubmenu] = useState<{
-    type: "main" | "support" | "others";
-    index: number;
-  } | null>(null);
-  const [subMenuHeight, setSubMenuHeight] = useState<Record<string, number>>(
-    {}
-  );
-  const subMenuRefs = useRef<Record<string, HTMLDivElement | null>>({});
-
   // const isActive = (path: string) => path === pathname;
 
   const isActive = useCallback((path: string) => path === pathname, [pathname]);
@@ -408,9 +407,10 @@ const AppSidebar: React.FC = () => {
     if (openSubmenu !== null) {
       const key = `${openSubmenu.type}-${openSubmenu.index}`;
       if (subMenuRefs.current[key]) {
+        const scrollHeight = subMenuRefs.current[key]?.scrollHeight || 0;
         setSubMenuHeight((prevHeights) => ({
           ...prevHeights,
-          [key]: subMenuRefs.current[key]?.scrollHeight || 0,
+          [key]: scrollHeight,
         }));
       }
     }
@@ -420,19 +420,14 @@ const AppSidebar: React.FC = () => {
     index: number,
     menuType: "main" | "support" | "others"
   ) => {
-    // Navigation testing log
-    console.log(`🧭 Navigation: Toggling ${menuType}[${index}]`);
-    
     setOpenSubmenu((prevOpenSubmenu) => {
       if (
         prevOpenSubmenu &&
         prevOpenSubmenu.type === menuType &&
         prevOpenSubmenu.index === index
       ) {
-        console.log(`🧭 Navigation: Closing submenu ${menuType}[${index}]`);
         return null;
       }
-      console.log(`🧭 Navigation: Opening submenu ${menuType}[${index}]`);
       return { type: menuType, index };
     });
   };
