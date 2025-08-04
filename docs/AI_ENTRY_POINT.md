@@ -40,6 +40,11 @@
 
 #### **Implementation Sequence (Follow in order)**
 1. `phases/PHASE_1_FOUNDATION.md` - Project foundation
+   - `examples/phase1/structure.md` - Project structure
+   - `examples/phase1/setup_commands.md` - Setup commands
+   - `examples/phase1/django_config.md` - Django configuration
+   - `examples/phase1/nextjs_config.md` - Next.js configuration
+   - `examples/phase1/validation.md` - Validation scripts
 2. `phases/PHASE_2_BACKEND.md` - Backend core setup
 3. `phases/PHASE_3_AUTH.md` - Authentication system
 4. `phases/PHASE_4_RBAC.md` - Role-based access control
