@@ -52,13 +52,44 @@
    - `examples/phase2/admin_config.md` - Admin interface configuration
    - `examples/phase2/validation.md` - Validation scripts
 3. `phases/PHASE_3_AUTH.md` - Authentication system
+   - `examples/phase3/allauth_config.md` - Django Allauth configuration
+   - `examples/phase3/drf_authentication.md` - DRF authentication
+   - `examples/phase3/jwt_authentication.md` - JWT authentication
+   - `examples/phase3/social_auth.md` - Social authentication
+   - `examples/phase3/validation.md` - Validation scripts
 4. `phases/PHASE_4_RBAC.md` - Role-based access control
+   - `examples/phase4/guardian_config.md` - Django Guardian configuration
+   - `examples/phase4/permission_service.md` - Permission service
+   - `examples/phase4/role_management.md` - Role management
+   - `examples/phase4/permission_inheritance.md` - Permission inheritance
+   - `examples/phase4/validation.md` - Validation scripts
 5. `phases/PHASE_5_UI.md` - TailAdmin integration
+   - `examples/phase5/tailadmin_integration.md` - TailAdmin integration
+   - `examples/phase5/validation.md` - Validation scripts
 6. `phases/PHASE_6_NAVIGATION.md` - Navigation system
+   - `examples/phase6/navigation_context.md` - Navigation context
+   - `examples/phase6/breadcrumb_navigation.md` - Breadcrumb navigation
+   - `examples/phase6/mobile_navigation.md` - Mobile navigation
+   - `examples/phase6/validation.md` - Validation scripts
 7. `phases/PHASE_7_TESTING.md` - Testing implementation
+   - `examples/phase7/testing_infrastructure.md` - Testing infrastructure
+   - `examples/phase7/unit_testing.md` - Unit testing
+   - `examples/phase7/validation.md` - Validation scripts
 8. `phases/PHASE_8_PRODUCTION.md` - Production configuration
+   - `examples/phase8/production_config.md` - Production configuration
+   - `examples/phase8/deployment_config.md` - Deployment configuration
+   - `examples/phase8/monitoring_config.md` - Monitoring configuration
+   - `examples/phase8/validation.md` - Validation scripts
 9. `phases/PHASE_9_DOCS.md` - Documentation system
+   - `examples/phase9/documentation_system.md` - Documentation system
+   - `examples/phase9/api_documentation.md` - API documentation
+   - `examples/phase9/user_documentation.md` - User documentation
+   - `examples/phase9/validation.md` - Validation scripts
 10. `phases/PHASE_10_DEPLOYMENT.md` - Final deployment
+    - `examples/phase10/deployment_pipeline.md` - Deployment pipeline
+    - `examples/phase10/production_deployment.md` - Production deployment
+    - `examples/phase10/maintenance_system.md` - Maintenance system
+    - `examples/phase10/validation.md` - Validation scripts
 
 #### **Critical Dependencies (Must be completed in order)**
 - **Phase 1** → **Phase 2** → **Phase 3** → **Phase 4** → **Phase 5**
@@ -138,7 +169,7 @@
 ### **📊 Project Statistics**
 
 #### **Documentation Status**
-- **Total Files**: 86
+- **Total Files**: 89
 - **Entry Points**: 4 (use this document to choose)
 - **Phase Documents**: 20 (follow in order)
 - **Core Documents**: 26 (reference as needed)
