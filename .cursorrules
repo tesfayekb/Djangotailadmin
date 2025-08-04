@@ -1,0 +1,183 @@
+# Cursor Rules for Multi-Tenant SaaS Project
+# This file defines AI behavior and project-specific guidelines
+
+## PROJECT OVERVIEW
+This is a multi-tenant SaaS application with Django backend, React/Next.js frontend, and TailAdmin UI. The project uses RBAC (Role-Based Access Control) and follows a 10-phase implementation approach.
+
+## TECHNOLOGY STACK
+- **Backend**: Django + Django REST Framework + django-tenants + django-guardian
+- **Frontend**: Next.js 14+ + React + TypeScript + Tailwind CSS + TailAdmin
+- **Database**: PostgreSQL with multi-tenant architecture
+- **Authentication**: JWT tokens + django-allauth
+- **Testing**: Django tests + Jest + Playwright
+- **Deployment**: Docker + Nginx + Redis + Celery
+
+## PROJECT STRUCTURE
+```
+DjangoBase1/
+├── backend/                    # Django backend
+│   ├── app_main/              # Main Django app
+│   ├── core/                  # Core settings and utilities
+│   ├── tenants/               # Multi-tenant models and logic
+│   ├── superadmin/            # Superadmin functionality
+│   └── venv/                  # Python virtual environment
+├── frontend/                  # Next.js frontend
+│   └── tailadmin-custom/      # TailAdmin integration
+└── docs/                      # Comprehensive documentation (89 files)
+```
+
+## DOCUMENTATION STRUCTURE
+The project has 89 documentation files organized as:
+- **Entry Points**: 5 files (AI entry point, setup guides)
+- **Phase Documents**: 20 files (10 phases + 10 review documents)
+- **Database Documents**: 5 files
+- **Production Documents**: 10 files
+- **Feature Documents**: 8 files
+- **Testing Documents**: 4 files
+- **Security Documents**: 4 files
+- **Performance Documents**: 1 file
+- **Implementation Documents**: 2 files
+- **Overview Documents**: 5 files
+- **Summary Documents**: 2 files
+- **Utility Documents**: 4 files
+- **Core Implementation Documents**: 15 files
+- **Additional Core Documents**: 11 files
+
+## CRITICAL RULES FOR AI
+
+### 1. DOCUMENTATION FIRST APPROACH
+- **ALWAYS** reference the documentation in `docs/` folder before making changes
+- **START** with `docs/AI_ENTRY_POINT.md` for any new implementation
+- **FOLLOW** the 10-phase implementation order strictly
+- **VALIDATE** each phase completion using provided checklists
+
+### 2. FILE STRUCTURE CONSISTENCY
+- **Backend**: Use `backend/` structure for all Django code
+- **Frontend**: Use `frontend/tailadmin-custom/src/` for all React/Next.js code
+- **Documentation**: All docs are in `docs/` folder
+- **NEVER** use `frontend/src/` - always use `frontend/tailadmin-custom/src/`
+
+### 3. MODEL DEFINITIONS
+- **ONLY** use model definitions from `docs/CODING_STANDARDS_PATTERNS.md`
+- **NEVER** create models based on other documents
+- **ALWAYS** reference the single source of truth for models
+- **FOLLOW** the standardized model patterns exactly
+
+### 4. ENVIRONMENT CONFIGURATION
+- **ONLY** use environment configuration from `docs/ENVIRONMENT_CONFIGURATION_GUIDE.md`
+- **NEVER** create conflicting environment setups
+- **ALWAYS** follow the standardized configuration patterns
+- **USE** the provided `.env` file templates
+
+### 5. PHASE IMPLEMENTATION
+- **NEVER** skip phases - implement in order: Phase 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10
+- **ALWAYS** complete validation checklists before moving to next phase
+- **REFERENCE** phase documents for detailed implementation
+- **USE** review documents for enhancements
+
+### 6. TAILADMIN INTEGRATION
+- **USE** local TailAdmin download in `frontend/tailadmin-custom/`
+- **FOLLOW** official TailAdmin documentation patterns
+- **IMPLEMENT** permission-aware components
+- **ENSURE** multi-tenant UI customization
+- **MAINTAIN** responsive design and accessibility
+
+### 7. RBAC IMPLEMENTATION
+- **IMPLEMENT** role-based access control in all components
+- **USE** permission-aware rendering for UI elements
+- **ENSURE** tenant isolation in all operations
+- **VALIDATE** permission checks in all endpoints
+
+### 8. TESTING REQUIREMENTS
+- **WRITE** unit tests for all components
+- **IMPLEMENT** integration tests for API endpoints
+- **CREATE** E2E tests for critical user flows
+- **ENSURE** accessibility compliance (WCAG 2.1 AA)
+- **MAINTAIN** >90% backend and >80% frontend test coverage
+
+### 9. SECURITY STANDARDS
+- **IMPLEMENT** proper authentication and authorization
+- **USE** CSRF protection and security headers
+- **ENSURE** SQL injection and XSS protection
+- **VALIDATE** all user inputs
+- **MAINTAIN** secure session management
+
+### 10. CODE QUALITY
+- **FOLLOW** Python PEP 8 and TypeScript standards
+- **USE** 4 spaces for indentation
+- **LIMIT** lines to 80 characters
+- **WRITE** clear docstrings and comments
+- **MAINTAIN** consistent naming conventions
+
+## IMPLEMENTATION GUIDELINES
+
+### FOR NEW FEATURES
+1. Check `docs/AI_ENTRY_POINT.md` for entry point
+2. Review relevant phase document for implementation details
+3. Reference `docs/CODING_STANDARDS_PATTERNS.md` for model definitions
+4. Follow `docs/ENVIRONMENT_CONFIGURATION_GUIDE.md` for setup
+5. Implement with proper RBAC and multi-tenant considerations
+6. Write comprehensive tests
+7. Update documentation if needed
+
+### FOR BUG FIXES
+1. Check `docs/TROUBLESHOOTING_GUIDE.md` for common issues
+2. Review relevant phase document for context
+3. Ensure fix maintains RBAC and multi-tenant integrity
+4. Update tests to cover the fix
+5. Validate against phase checklists
+
+### FOR PRODUCTION DEPLOYMENT
+1. Follow `docs/PRODUCTION_DEPLOYMENT_GUIDE.md`
+2. Use `docs/ENVIRONMENT_CONFIGURATION_GUIDE.md` for production settings
+3. Implement monitoring and logging
+4. Ensure security compliance
+5. Validate all phase requirements
+
+## DOCUMENTATION REFERENCES
+
+### CRITICAL DOCUMENTS
+- `docs/AI_ENTRY_POINT.md` - **START HERE** for any implementation
+- `docs/CODING_STANDARDS_PATTERNS.md` - Model definitions and standards
+- `docs/ENVIRONMENT_CONFIGURATION_GUIDE.md` - Environment setup
+- `docs/TAILADMIN_INTEGRATION_GUIDE.md` - Frontend integration
+
+### PHASE DOCUMENTS (Follow in order)
+- `docs/phases/PHASE_1_FOUNDATION.md` - Project foundation
+- `docs/phases/PHASE_2_BACKEND.md` - Backend core setup
+- `docs/phases/PHASE_3_AUTH.md` - Authentication system
+- `docs/phases/PHASE_4_RBAC.md` - Role-based access control
+- `docs/phases/PHASE_5_UI.md` - TailAdmin integration
+- `docs/phases/PHASE_6_NAVIGATION.md` - Navigation system
+- `docs/phases/PHASE_7_TESTING.md` - Testing implementation
+- `docs/phases/PHASE_8_PRODUCTION.md` - Production configuration
+- `docs/phases/PHASE_9_DOCS.md` - Documentation system
+- `docs/phases/PHASE_10_DEPLOYMENT.md` - Final deployment
+
+### UTILITY DOCUMENTS
+- `docs/TROUBLESHOOTING_GUIDE.md` - Common issues and solutions
+- `docs/TESTING_API_ENDPOINTS.md` - API testing strategies
+- `docs/UI_STRUCTURE_PERMISSIONS_ROLES.md` - UI with RBAC
+
+## ERROR HANDLING
+- **ALWAYS** check documentation first before making assumptions
+- **REFERENCE** troubleshooting guide for common issues
+- **VALIDATE** against phase checklists before proceeding
+- **MAINTAIN** consistency with existing patterns
+- **ENSURE** multi-tenant and RBAC integrity
+
+## SUCCESS METRICS
+- All phases implemented with validation checklists completed
+- Multi-tenant architecture working correctly
+- RBAC system properly implemented
+- TailAdmin integration functional
+- Comprehensive test coverage achieved
+- Production deployment successful
+- Documentation remains accurate and up-to-date
+
+## REMINDERS
+- This is a **NEW PROJECT** - documentation is complete but implementation is pending
+- **NEVER** assume features are implemented - check documentation first
+- **ALWAYS** follow the 10-phase implementation order
+- **MAINTAIN** consistency with the 89 documentation files
+- **ENSURE** all changes respect multi-tenant and RBAC requirements 
